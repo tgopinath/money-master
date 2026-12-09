@@ -105,12 +105,158 @@ body.is-dragging * {
   }
 }
 
+/* ---------- Website polish (web only: the Android and iPhone app modes keep their own M3 / HIG look) ---------- */
+
+/* An illustrated backdrop: soft coin and rupee shapes drifting behind the panels. One static SVG, no JS. */
+html:not(.k-android):not(.k-ios) body {
+  background: transparent; /* html keeps the gradient (it paints the canvas), so the layer below shows through */
+}
+html:not(.k-android):not(.k-ios) body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke-width='3'%3E%3Ccircle cx='60' cy='70' r='26' fill='%23ffd98a' fill-opacity='.35' stroke='%23f5b53b' stroke-opacity='.35'/%3E%3Ccircle cx='60' cy='70' r='17' stroke='%23f5b53b' stroke-opacity='.3'/%3E%3Ccircle cx='330' cy='120' r='18' fill='%23c6b6ff' fill-opacity='.3' stroke='%238b5cf6' stroke-opacity='.22'/%3E%3Crect x='240' y='290' width='74' height='40' rx='8' transform='rotate(-12 277 310)' fill='%238fe0bf' fill-opacity='.28' stroke='%2314b88a' stroke-opacity='.25'/%3E%3Ccircle cx='277' cy='310' r='9' stroke='%2314b88a' stroke-opacity='.25'/%3E%3Ccircle cx='110' cy='330' r='14' fill='%23ffc08f' fill-opacity='.35' stroke='%23ff8a3d' stroke-opacity='.28'/%3E%3C/g%3E%3Cg fill='%23ff8a3d' fill-opacity='.18' font-family='sans-serif' font-weight='800'%3E%3Ctext x='176' y='196' font-size='40'%3E%E2%82%B9%3C/text%3E%3Ctext x='380' y='380' font-size='26'%3E%E2%82%B9%3C/text%3E%3C/g%3E%3Cg fill='%23f5b53b' fill-opacity='.45'%3E%3Cpath d='M380 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M30 230l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Cpath d='M200 390l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 420px 420px;
+  opacity: 0.9;
+}
+
+/* Panels: a soft lifted card with a glossy top edge. */
+html:not(.k-android):not(.k-ios) .mm-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.86));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 2px 4px rgba(43, 33, 66, 0.04),
+    0 22px 44px -22px rgba(43, 33, 66, 0.32);
+}
+.mm-panel-head {
+  position: relative;
+  isolation: isolate;
+}
+/* faint polka dots in each panel header */
+.mm-panel-head::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 1.6px, transparent 2px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000);
+  mask-image: linear-gradient(90deg, transparent 35%, #000);
+  pointer-events: none;
+}
+.mm-step {
+  box-shadow: 0 -3px 0 rgba(0, 0, 0, 0.14) inset, 0 2px 0 rgba(255, 255, 255, 0.45) inset, 0 4px 10px -3px rgba(43, 33, 66, 0.35);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Buttons: glossy, chunky and springy. */
+html:not(.k-android):not(.k-ios) .kid-btn {
+  min-height: 44px;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%);
+  box-shadow: 0 6px 14px -8px rgba(43, 33, 66, 0.45);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s, box-shadow 0.15s, border-width 0.08s;
+}
+html:not(.k-android):not(.k-ios) .kid-btn.bg-white {
+  background-image: linear-gradient(180deg, #fff, #fbf7f2);
+}
+html:not(.k-android):not(.k-ios) .kid-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+html:not(.k-android):not(.k-ios) .kid-btn:not(:disabled):active {
+  transform: translateY(2px) scale(0.96);
+  box-shadow: 0 2px 6px -4px rgba(43, 33, 66, 0.45);
+  transition-duration: 0.06s;
+}
+
+/* The logo coin: a gentle shine sweeps across it now and then. */
+.mm-logo {
+  background: radial-gradient(circle at 32% 26%, #fff3b0 0%, #ffd24d 38%, #f5b53b 72%, #e09a1c 100%);
+  overflow: hidden;
+}
+.mm-logo::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.75) 50%, transparent 60%);
+  transform: translateX(-120%);
+  animation: mm-shine 5s ease-in-out 1.2s infinite;
+}
+@keyframes mm-shine {
+  0%, 70% { transform: translateX(-120%); }
+  85%, 100% { transform: translateX(120%); }
+}
+.mm-title-accent {
+  background: linear-gradient(180deg, #ffa25a, #ee6f1c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The money table: a felt-soft inset so money looks like it rests on it. */
+.table-mat {
+  box-shadow: inset 0 3px 10px rgba(197, 84, 16, 0.08), inset 0 -2px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Bank price chips */
+.mm-chip {
+  background: linear-gradient(180deg, #fff, #f6f1ea);
+  box-shadow: 0 -2px 0 rgba(43, 33, 66, 0.06) inset, 0 3px 6px -3px rgba(43, 33, 66, 0.3);
+}
+
+/* Challenge card: a glow and a little hop when it is solved, a soft wobble when there is too much. */
+.mm-challenge-ring {
+  background: linear-gradient(90deg, #8b5cf6, #d946ef, #8b5cf6);
+  background-size: 200% 100%;
+  animation: mm-ring 6s linear infinite;
+}
+.mm-challenge-ring[data-state='done'] {
+  background: linear-gradient(90deg, #14b88a, #5ec6da, #14b88a);
+  background-size: 200% 100%;
+  box-shadow: 0 0 0 4px rgba(20, 184, 138, 0.18), 0 10px 26px -10px rgba(20, 184, 138, 0.6);
+}
+@keyframes mm-ring {
+  to { background-position: 200% 0; }
+}
+.mm-wobble {
+  animation: mm-wobble 0.5s ease-in-out;
+}
+@keyframes mm-wobble {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-1deg); }
+  40% { transform: translateX(5px) rotate(1deg); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+/* Celebration: rotating sun rays behind the star. */
+.mm-rays {
+  background: repeating-conic-gradient(from 0deg, rgba(255, 196, 61, 0.55) 0deg 10deg, transparent 10deg 24deg);
+  -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 25%, transparent 68%);
+  animation: mm-spin 14s linear infinite;
+}
+@keyframes mm-spin {
+  to { transform: rotate(360deg); }
+}
+.mm-sparkle {
+  animation: mm-twinkle 1.6s ease-in-out infinite;
+}
+@keyframes mm-twinkle {
+  0%, 100% { transform: scale(0.6); opacity: 0.4; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
+  }
+  .mm-confetti {
+    display: none;
   }
 }
 

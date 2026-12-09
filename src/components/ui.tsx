@@ -6,9 +6,9 @@ import { say, speakable } from '../lib/sound';
 export type Tone = 'mint' | 'peach' | 'lilac';
 
 const TONES: Record<Tone, { header: string; badge: string }> = {
-  mint: { header: 'bg-mint-100', badge: 'bg-mint-500' },
-  peach: { header: 'bg-peach-100', badge: 'bg-saffron-500' },
-  lilac: { header: 'bg-lilac-100', badge: 'bg-violet-500' },
+  mint: { header: 'bg-gradient-to-r from-mint-100 via-mint-50 to-mint-100', badge: 'bg-gradient-to-b from-emerald-400 to-mint-500' },
+  peach: { header: 'bg-gradient-to-r from-peach-100 via-peach-50 to-peach-100', badge: 'bg-gradient-to-b from-saffron-300 to-saffron-600' },
+  lilac: { header: 'bg-gradient-to-r from-lilac-100 via-lilac-50 to-lilac-100', badge: 'bg-gradient-to-b from-violet-400 to-violet-600' },
 };
 
 interface PanelProps {
@@ -28,8 +28,8 @@ export function Panel({ tone, step, title, subtitle, announce, right, className 
   const t = TONES[tone];
   return (
     <section className={`mm-panel flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[28px] bg-white/85 shadow-panel ring-1 ring-ink/5 ${className}`}>
-      <header className={`flex items-center gap-3 px-5 py-3 ${t.header}`}>
-        <span className={`grid size-9 shrink-0 place-items-center rounded-full text-lg font-extrabold text-white shadow-sm ${t.badge}`}>{step}</span>
+      <header className={`mm-panel-head flex items-center gap-3 px-5 py-3 ${t.header}`}>
+        <span className={`grid size-9 shrink-0 place-items-center mm-step rounded-full text-lg font-extrabold text-white ring-2 ring-white/70 ${t.badge}`}>{step}</span>
         <div className="min-w-0 flex-1">
           <h2 className="text-xl font-extrabold leading-tight text-ink sm:text-2xl">
             <button
