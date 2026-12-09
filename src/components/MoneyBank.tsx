@@ -14,7 +14,7 @@ export function MoneyBank({ size, onAdd, className }: { size: MoneySize; onAdd(v
     <Panel tone="mint" step={1} className={className} title="Choose Your Money" subtitle="Drag onto the table — or just tap!" announce="Choose your money. Drag it onto the table, or just tap it!" bodyClassName="relative xl:overflow-y-auto">
       <div ref={bankRef} className="relative h-full">
         <div className="flex gap-5 overflow-x-auto px-4 py-4 xl:block xl:overflow-visible xl:px-5">
-          <div className="flex shrink-0 items-end gap-5 xl:mb-3 xl:justify-around xl:rounded-3xl xl:bg-mint-50 xl:py-3">
+          <div className="flex shrink-0 items-end gap-5 xl:mb-3 xl:justify-around xl:rounded-3xl xl:bg-gradient-to-b xl:from-mint-50 xl:to-mint-100/60 xl:py-3 xl:ring-1 xl:ring-mint-100">
             {COINS.map((value) => (
               <BankItem key={value} value={value} size={size} onAdd={onAdd} />
             ))}
@@ -64,7 +64,7 @@ function BankItem({ value, size, onAdd }: { value: Denomination; size: MoneySize
           <Money value={value} size={size} />
         </div>
       </div>
-      <span className="mt-1 rounded-full bg-white px-3 text-lg font-extrabold leading-7 text-ink shadow-sm ring-1 ring-ink/10">₹{value}</span>
+      <span className="mm-chip mt-1 rounded-full px-3 text-lg font-extrabold leading-7 text-ink ring-1 ring-ink/10 transition group-hover:ring-mint-300">₹{value}</span>
       <span className="text-xs font-semibold text-ink/55">{meta.words}</span>
     </div>
   );

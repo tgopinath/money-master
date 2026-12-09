@@ -40,7 +40,7 @@ export function MyMoney({ items, total, onRemove, onTapMoney, banner, actions }:
       right={
         <div className="text-right">
           <div className="text-xs font-bold uppercase tracking-wider text-ink/50">Total</div>
-          <AnimatedRupees value={total} className="text-4xl font-extrabold leading-none text-saffron-600 sm:text-5xl" />
+          <AnimatedRupees value={total} className="text-4xl font-extrabold leading-none text-saffron-600 [text-shadow:0_2px_0_rgba(255,255,255,0.9),0_6px_14px_rgba(238,111,28,0.25)] sm:text-5xl" />
         </div>
       }
       bodyClassName="flex flex-col gap-3 p-3 sm:p-4"
@@ -113,7 +113,7 @@ function MoneyTable({ items, onRemove, onTapMoney }: Omit<Props, 'total' | 'bann
                 aria-label={`Remove ₹${item.value}`}
                 onPointerDown={(e) => e.stopPropagation()}
                 onClick={() => onRemove(item.id)}
-                className="remove-btn absolute -right-2.5 -top-2.5 grid size-7 place-items-center rounded-full bg-white text-base font-extrabold text-rose-500 shadow-md ring-1 ring-ink/10 transition hover:scale-110 hover:bg-rose-500 hover:text-white"
+                className="remove-btn absolute -right-2.5 -top-2.5 grid size-7 before:absolute before:-inset-2 before:content-[''] place-items-center rounded-full bg-white text-base font-extrabold text-rose-500 shadow-md ring-1 ring-ink/10 transition hover:scale-110 hover:bg-rose-500 hover:text-white"
               >
                 ×
               </button>
@@ -129,7 +129,7 @@ function MoneyTable({ items, onRemove, onTapMoney }: Omit<Props, 'total' | 'bann
 function CountMyMoney({ parts, total }: { parts: Combination; total: number }) {
   if (!parts.length) return null;
   return (
-    <div className="rounded-3xl bg-peach-50 p-3 ring-1 ring-peach-200">
+    <div className="rounded-3xl bg-gradient-to-b from-peach-50 to-peach-100/70 p-3 ring-1 ring-peach-200">
       <div className="mb-2 flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-saffron-700">
         <span>🧮 Count my money</span>
       </div>
